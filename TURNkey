@@ -1,0 +1,102 @@
+import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Textarea } from "@/components/ui/textarea"; import { Phone, Mail, CheckCircle } from "lucide-react"; import { motion } from "framer-motion";
+
+export default function Website() { return ( <div className="min-h-screen bg-black text-white">
+
+{/* HERO */}
+  <section className="text-center py-20 px-6">
+    <motion.h1 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} className="text-5xl font-bold text-yellow-400">
+      TurnKey Stay Services
+    </motion.h1>
+    <p className="mt-4 text-xl">Guest-Ready Without the Stress</p>
+    <p className="mt-2 text-gray-400 max-w-xl mx-auto">
+      We handle inspections, maintenance, cleaning, and linens so your Airbnb stays 5-star ready at all times.
+    </p>
+    <Button className="mt-6 bg-yellow-500 text-black text-lg px-6 py-2">Get a Free Quote</Button>
+  </section>
+
+  {/* TRUST SECTION */}
+  <section className="grid md:grid-cols-3 gap-6 px-6">
+    {["Fast Response", "Reliable Service", "STR Specialists"].map((item) => (
+      <div key={item} className="text-center">
+        <CheckCircle className="mx-auto text-yellow-400" />
+        <p className="mt-2">{item}</p>
+      </div>
+    ))}
+  </section>
+
+  {/* SERVICES */}
+  <section className="mt-20 px-6">
+    <h2 className="text-3xl font-bold text-yellow-400 text-center">What We Do</h2>
+    <div className="grid md:grid-cols-3 gap-6 mt-10">
+      {["Property Inspections", "Maintenance & Repairs", "Cleaning & Linen Services"].map((service) => (
+        <Card key={service} className="bg-gray-900">
+          <CardContent className="p-6">
+            <h3 className="text-lg font-semibold text-yellow-400">{service}</h3>
+            <p className="mt-2 text-gray-400">Done every visit to keep your property running smoothly.</p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  {/* PRICING */}
+  <section className="mt-20 px-6 text-center">
+    <h2 className="text-3xl font-bold text-yellow-400">Monthly Plans</h2>
+    <div className="grid md:grid-cols-3 gap-6 mt-10">
+      {[{
+        name: "Basic",
+        price: "$450/mo",
+        features: ["2 visits", "1 cleaning", "$150 repairs"]
+      }, {
+        name: "Standard",
+        price: "$850/mo",
+        features: ["4 visits", "4 cleanings", "$350 repairs"]
+      }, {
+        name: "Premium",
+        price: "$1400/mo",
+        features: ["Weekly visits", "Priority", "$700 repairs"]
+      }].map(plan => (
+        <Card key={plan.name} className="bg-gray-900">
+          <CardContent className="p-6">
+            <h3 className="text-xl text-yellow-400">{plan.name}</h3>
+            <p className="mt-2 text-lg">{plan.price}</p>
+            <ul className="mt-4 text-gray-400">
+              {plan.features.map(f => <li key={f}>• {f}</li>)}
+            </ul>
+            <Button className="mt-4 bg-yellow-500 text-black w-full">Choose Plan</Button>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  {/* TESTIMONIALS */}
+  <section className="mt-20 px-6 text-center">
+    <h2 className="text-3xl font-bold text-yellow-400">What Hosts Say</h2>
+    <p className="mt-4 text-gray-400">(Add real testimonials here to boost trust)</p>
+  </section>
+
+  {/* LEAD FORM */}
+  <section className="mt-20 px-6 max-w-xl mx-auto">
+    <h2 className="text-3xl font-bold text-yellow-400 text-center">Get a Free Quote</h2>
+    <div className="mt-6 space-y-4">
+      <Input placeholder="Your Name" />
+      <Input placeholder="Email" />
+      <Input placeholder="Phone" />
+      <Textarea placeholder="Tell us about your property" />
+      <Button className="bg-yellow-500 text-black w-full">Submit</Button>
+    </div>
+  </section>
+
+  {/* CONTACT */}
+  <section className="mt-20 text-center pb-10">
+    <h2 className="text-2xl font-bold text-yellow-400">Contact</h2>
+    <div className="mt-4 space-y-2">
+      <p className="flex justify-center items-center gap-2"><Phone size={16}/> 825-823-5852</p>
+      <p className="flex justify-center items-center gap-2"><Mail size={16}/> turnkeystayservices@gmail.com</p>
+    </div>
+  </section>
+
+</div>
+
+); }
